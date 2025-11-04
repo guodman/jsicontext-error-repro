@@ -19,7 +19,7 @@ export default function App() {
           <Button
             title="Set value"
             onPress={async () => {
-              await Demo.setValueAsync('Hello from JS!');
+	      try { await Demo.setValueAsync({ m: 'Hello from JS!' }); } catch (e) { console.log(e); }
             }}
           />
         </Group>

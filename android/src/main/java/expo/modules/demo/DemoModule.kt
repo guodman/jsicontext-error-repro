@@ -3,6 +3,7 @@ package expo.modules.demo
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.net.URL
+import expo.modules.kotlin.jni.JavaScriptValue
 
 class DemoModule : Module() {
   // Each module class must implement the definition function. The definition consists of components
@@ -29,10 +30,13 @@ class DemoModule : Module() {
 
     // Defines a JavaScript function that always returns a Promise and whose native code
     // is by default dispatched on the different thread than the JavaScript runtime runs on.
-    AsyncFunction("setValueAsync") { value: String ->
+    AsyncFunction("setValueAsync") { value: JavaScriptValue ->
+      if (value.isObject()) {
+        val o = value.getObject()
+      }
       // Send an event to JavaScript.
       sendEvent("onChange", mapOf(
-        "value" to value
+        "value" to "set"
       ))
     }
 
